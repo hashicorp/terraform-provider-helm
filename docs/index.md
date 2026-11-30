@@ -17,6 +17,7 @@ Try the [hands-on tutorial](https://learn.hashicorp.com/tutorials/terraform/helm
 
 ## Data Sources
 
+* [Data Source: helm_chart](d/chart.html)
 * [Data Source: helm_template](d/template.html)
 
 ## Example Usage
