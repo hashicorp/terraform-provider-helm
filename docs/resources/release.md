@@ -46,6 +46,7 @@ A Chart is a Helm package. It contains all of the resource definitions necessary
 - `repository_cert_file` (String) The repositories cert file
 - `repository_key_file` (String) The repositories cert key file
 - `repository_password` (String, Sensitive) Password for HTTP basic authentication
+- `repository_plain_http` (Boolean) Connect to the OCI registry over plain HTTP instead of HTTPS. Required for OCI registries that serve only plain HTTP and require authentication. Set it together with `repository_username` and `repository_password`: credentials from the provider `registries` block or from `helm registry login` are not supported for these registries.
 - `repository_username` (String) Username for HTTP basic authentication
 - `reset_values` (Boolean) When upgrading, reset the values to the ones built into the chart. Defaults to `false`.
 - `reuse_values` (Boolean) When upgrading, reuse the last release's values and merge in any overrides. If 'reset_values' is specified, this is ignored. Defaults to `false`.

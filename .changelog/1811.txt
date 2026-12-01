@@ -1,0 +1,23 @@
+```release-note:breaking-change
+`helm_release` resource and `helm_template` data source: OCI registries that serve plain HTTP and require authentication now need `repository_plain_http = true`, with `repository_username` and `repository_password` set on the same resource or data source. Since Helm 3.21.3, oras-go v2.6.1 (GHSA-vh4v-2xq2-g5cg) no longer sends credentials after Helm's automatic HTTPS-to-HTTP fallback.
+```
+
+```release-note:feature
+Add `repository_plain_http` attribute to `helm_release` resource and `helm_template` data source to pull charts from OCI registries that serve plain HTTP and require authentication
+```
+
+```release-note:dependency
+Upgrade `helm.sh/helm/v3` from `3.20.2` to `3.21.3`
+```
+
+```release-note:dependency
+Upgrade `k8s.io/api`, `k8s.io/apimachinery`, `k8s.io/cli-runtime`, `k8s.io/client-go`, and `k8s.io/kubectl` from `0.35.1` to `0.36.2`
+```
+
+```release-note:dependency
+Upgrade `oras.land/oras-go/v2` from `2.6.0` to `2.6.1` (GHSA-vh4v-2xq2-g5cg)
+```
+
+```release-note:dependency
+Upgrade `go` from `1.25.8` to `1.26.5`
+```
