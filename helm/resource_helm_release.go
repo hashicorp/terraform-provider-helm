@@ -2278,13 +2278,15 @@ You should update the version in your configuration to %[2]q, or remove the vers
 	resp.Plan.Set(ctx, &plan)
 }
 
-// TODO: write unit test, always returns true for recomputing the metadata
 // returns true if any metadata fields have changed
 func recomputeMetadata(plan HelmReleaseModel, state *HelmReleaseModel) bool {
 	if state == nil {
 		return true
 	}
 
+	if !plan.Status.Equal(state.Status) {
+		return true
+	}
 	if !plan.Chart.Equal(state.Chart) {
 		return true
 	}

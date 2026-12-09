@@ -1,0 +1,3 @@
+```release-note:bug
+`resource/helm_release`: Fix "inconsistent result after apply" error on metadata when re-applying a release whose last upgrade failed
+```
