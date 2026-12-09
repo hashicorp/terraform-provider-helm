@@ -808,6 +808,43 @@ func TestAccResourceRelease_updateExistingFailed(t *testing.T) {
 	})
 }
 
+func TestAccResourceRelease_reapplyAfterOutOfBandFailure(t *testing.T) {
+	name := randName("test-reapply-failed")
+	namespace := createRandomNamespace(t)
+	defer deleteNamespace(t, namespace)
+
+	config := testAccHelmReleaseConfigValues(testResourceName, namespace, name, "test-chart", "1.2.3", nil)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("helm_release.test", "metadata.revision", "1"),
+					resource.TestCheckResourceAttr("helm_release.test", "status", release.StatusDeployed.String()),
+				),
+			},
+			{
+				PreConfig: func() {
+					cmd := exec.Command("helm", "--kubeconfig", os.Getenv("KUBE_CONFIG_PATH"),
+						"upgrade", name, "test-chart", "--repo", testRepositoryURL, "--version", "1.2.3",
+						"--namespace", namespace, "--reuse-values", "--set", "service.type=invalid%-$type")
+					out, err := cmd.CombinedOutput()
+					if err == nil || !strings.Contains(string(out), "Unsupported value") {
+						t.Fatalf("expected helm upgrade to fail with an unsupported value, got: %v: %s", err, out)
+					}
+				},
+				Config: config,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("helm_release.test", "metadata.revision", "3"),
+					resource.TestCheckResourceAttr("helm_release.test", "status", release.StatusDeployed.String()),
+				),
+			},
+		},
+	})
+}
+
 func TestAccResourceRelease_SetNull(t *testing.T) {
 	name := randName("test-update-set-value")
 	namespace := createRandomNamespace(t)
