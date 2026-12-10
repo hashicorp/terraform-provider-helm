@@ -309,7 +309,7 @@ func (r *HelmRelease) buildUpgradeStateMap(_ context.Context) map[int64]resource
 					"repository_cert_file":       oldState["repository_cert_file"],
 					"repository_key_file":        oldState["repository_key_file"],
 					"repository_password":        oldState["repository_password"],
-					"repository_plain_http":      tftypes.NewValue(tftypes.Bool, false),
+					"repository_plain_http":      tftypes.NewValue(tftypes.Bool, nil),
 					"repository_username":        oldState["repository_username"],
 					"reset_values":               oldState["reset_values"],
 					"reuse_values":               oldState["reuse_values"],
