@@ -197,6 +197,7 @@ The `registries` block has options:
 * `url` - (Required) url to the registry in format `oci://host:port`
 * `username` - (Required) username to registry
 * `password` - (Required) password to registry
+* `plain_http` - (Optional) connect to the registry over plain HTTP instead of HTTPS. Defaults to `false`.
 
 ## Experiments
 

@@ -87,9 +87,10 @@ type ExperimentsConfigModel struct {
 
 // RegistryConfigModel configures an OCI registry
 type RegistryConfigModel struct {
-	URL      types.String `tfsdk:"url"`
-	Username types.String `tfsdk:"username"`
-	Password types.String `tfsdk:"password"`
+	URL       types.String `tfsdk:"url"`
+	Username  types.String `tfsdk:"username"`
+	Password  types.String `tfsdk:"password"`
+	PlainHTTP types.Bool   `tfsdk:"plain_http"`
 }
 
 // KubernetesConfigModel configures a Kubernetes client
@@ -219,6 +220,10 @@ func registriesResourceSchema() map[string]schema.Attribute {
 		"password": schema.StringAttribute{
 			Required:    true,
 			Description: "The password to use for the OCI HTTP basic authentication when accessing the Kubernetes master endpoint.",
+		},
+		"plain_http": schema.BoolAttribute{
+			Optional:    true,
+			Description: "Connect to the OCI registry over plain HTTP instead of HTTPS. Defaults to false.",
 		},
 	}
 }
@@ -631,7 +636,7 @@ func (p *HelmProvider) Configure(ctx context.Context, req provider.ConfigureRequ
 				return
 			}
 
-			err := OCIRegistryPerformLogin(ctx, meta, meta.RegistryClient, r.URL.ValueString(), r.Username.ValueString(), r.Password.ValueString(), false)
+			err := OCIRegistryPerformLogin(ctx, meta, meta.RegistryClient, r.URL.ValueString(), r.Username.ValueString(), r.Password.ValueString(), r.PlainHTTP.ValueBool())
 			if err != nil {
 				resp.Diagnostics.AddError(
 					"OCI Registry login failed",

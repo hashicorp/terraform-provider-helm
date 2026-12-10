@@ -6,18 +6,34 @@
 Add `repository_plain_http` attribute to `helm_release` resource and `helm_template` data source to pull charts from OCI registries that serve plain HTTP and require authentication
 ```
 
-```release-note:dependency
-Upgrade `helm.sh/helm/v3` from `3.20.2` to `3.21.3`
+```release-note:feature
+Add `plain_http` attribute to the provider `registries` block to log in to OCI registries over plain HTTP
 ```
 
 ```release-note:dependency
-Upgrade `k8s.io/api`, `k8s.io/apimachinery`, `k8s.io/cli-runtime`, `k8s.io/client-go`, and `k8s.io/kubectl` from `0.35.1` to `0.36.2`
+Upgrade `helm.sh/helm/v3` from `3.20.2` to `3.22.2`
 ```
 
 ```release-note:dependency
-Upgrade `oras.land/oras-go/v2` from `2.6.0` to `2.6.1` (GHSA-vh4v-2xq2-g5cg)
+Upgrade `k8s.io/api`, `k8s.io/apimachinery`, `k8s.io/cli-runtime`, `k8s.io/client-go`, and `k8s.io/kubectl` from `0.35.1` to `0.37.1`
 ```
 
 ```release-note:dependency
-Upgrade `go` from `1.25.8` to `1.26.5`
+Upgrade `k8s.io/kube-openapi` from `v0.0.0-20260317180543-43fb72c5454a` to `v0.0.0-20260721132016-d427ff9ee9ad`
+```
+
+```release-note:dependency
+Upgrade `sigs.k8s.io/structured-merge-diff/v6` from `6.3.2` to `6.4.2`
+```
+
+```release-note:dependency
+Upgrade `github.com/stretchr/testify` from `1.11.1` to `1.12.1`
+```
+
+```release-note:dependency
+Upgrade `oras.land/oras-go/v2` from `2.6.0` to `2.6.2` (GHSA-vh4v-2xq2-g5cg)
+```
+
+```release-note:dependency
+Upgrade `go` from `1.25.8` to `1.26.12`
 ```
