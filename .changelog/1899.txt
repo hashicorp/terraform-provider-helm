@@ -1,3 +1,7 @@
 ```release-note:dependency
-provider: Bump `golang.org/x/net` to v0.55.0.
+provider: Bump `golang.org/x/net` to v0.57.0 to address GO-2026-5026 (CVE-2026-39821).
+```
+
+```release-note:dependency
+provider: Build with Go 1.25.13 to address GO-2026-5026 in `net/http`.
 ```
